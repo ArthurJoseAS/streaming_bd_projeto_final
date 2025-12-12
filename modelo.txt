@@ -1,0 +1,38 @@
+conta {
+    cpf int pk >* perfil.id_conta(cpf)
+    email int
+    senha text
+    plano int
+}
+
+perfil {
+    nome text
+    idade int
+    id_perfil integer pk
+    id_conta(cpf) integer pk
+}
+
+episodio {
+    id_episodio int pk
+    id_temporada int pk
+    titulo text
+    duração int
+}
+
+filme {
+    id_filme int pk
+    titulo text
+    classificação int
+}
+
+SERIE {
+    id_serie integer pk > temporada.id_serie
+    nome text
+    class_indicativa integer
+    classe_idade integer
+}
+
+temporada {
+    id_serie integer pk
+    id integer pk > episodio.id_temporada
+}
